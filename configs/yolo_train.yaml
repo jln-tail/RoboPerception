@@ -1,0 +1,30 @@
+# YOLO11s 训练配置
+# 用法: python detection/train.py --config configs/yolo_train.yaml
+
+model:
+  name: "yolo11s.pt"          # 预训练权重 (Ultralytics 自动下载)
+  # name: "yolo26s.pt"        # 取消注释来跑 YOLO26 对比实验
+
+train:
+  data: "configs/ycb_dataset.yaml"
+  epochs: 100
+  batch: 8                     # 4050 (6GB) 用 8; 3090 (24GB) 可用 32
+  imgsz: 640
+  device: 0                    # GPU id
+  workers: 4
+  amp: true                    # 混合精度, 省显存
+  patience: 20                 # early stopping
+
+  # 数据增强 (Ultralytics 默认值已经不错, 按需调整)
+  augment:
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    mosaic: 1.0
+    flipud: 0.5
+    fliplr: 0.5
+
+eval:
+  conf: 0.25
+  iou: 0.45
+  imgsz: 640

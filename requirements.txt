@@ -1,0 +1,27 @@
+# Core ML / YOLO
+ultralytics
+
+# ONNX
+onnx
+onnxruntime-gpu
+onnxsim
+
+# Computer Vision
+opencv-python
+
+# Visualization & Utils
+matplotlib
+numpy
+scipy
+tqdm
+pyyaml
+Pillow
+
+# Dataset download
+huggingface_hub>=0.24
+
+# 3D Visualization
+open3d
+
+# Code Quality
+ruff

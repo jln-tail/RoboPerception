@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Data & Models (too large for git)
+data/ycb-video/
+data/calibration_images/
+models/yolo/weights/
+models/sam/weights/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & Outputs
+runs/
+outputs/
+*.log
