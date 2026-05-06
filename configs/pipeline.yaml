@@ -1,0 +1,35 @@
+rgb_dir: data/ycb-video/ycbv_test_all/test/000048/rgb
+depth_dir: data/ycb-video/ycbv_test_all/test/000048/depth
+output_dir: outputs/pipeline_fallback_bplus_conf035
+
+yolo_weights: runs/detect/ycbv_yolo11s_pbr/weights/best.pt
+camera_config: configs/camera_params.yaml
+device: 0
+detector_backend: pytorch
+trt_engine: models/yolo/ycbv_yolo11s_pbr.engine
+trt_imgsz: 640
+trt_iou: 0.45
+class_names_config: configs/ycb_dataset.yaml
+
+mode: track
+tracker_config: bytetrack.yaml
+conf: 0.35
+
+use_sam: true
+sam_model: base_plus
+sam_models:
+  tiny:
+    checkpoint: external/sam2/checkpoints/sam2.1_hiera_tiny.pt
+    config: configs/sam2.1/sam2.1_hiera_t.yaml
+  small:
+    checkpoint: external/sam2/checkpoints/sam2.1_hiera_small.pt
+    config: configs/sam2.1/sam2.1_hiera_s.yaml
+  base_plus:
+    checkpoint: external/sam2/checkpoints/sam2.1_hiera_base_plus.pt
+    config: configs/sam2.1/sam2.1_hiera_b+.yaml
+  large:
+    checkpoint: external/sam2/checkpoints/sam2.1_hiera_large.pt
+    config: configs/sam2.1/sam2.1_hiera_l.yaml
+
+max_frames: 50
+save_json: true

@@ -1,25 +1,8 @@
-# YCB-Video 数据集配置 (YOLO 格式)
-# 由 data/convert_labels.py 生成实际的 images/ 和 labels/ 目录后使用
-#
-# Ultralytics 读 data: 时的 path 解析规则（踩坑提醒）:
-#   1) 若设置了环境变量 YOLO_DATASETS_DIR，则相对 path 相对它解析；
-#   2) 否则相对 ~/.config/Ultralytics/settings.yaml 里的 datasets_dir；
-#   3) 建议此处直接写 **绝对路径**，或在仓库根目录运行、用相对仓库根的路径，
-#      以避免被 Ultralytics 解析到别的 datasets_dir 里。
-#
-# 本项目默认 --output data/ycb-video/，生成:
-#   data/ycb-video/images/{train,val,test}/<SCENE>_<IMID>.<ext>
-#   data/ycb-video/labels/{train,val,test}/<SCENE>_<IMID>.txt
-# 默认划分策略:
-#   train/val: ycbv_train_pbr 按场景划分
-#   test:      ycbv_test_all 完整保留，用于 benchmark
-
-path: ../data/ycb-video         # 相对本文件（configs/），指向仓库的 data/ycb-video/
+path: ../data/ycb-video
 train: images/train
 val: images/val
 test: images/test
 
-# YCB-Video 21 个物体类别
 names:
   0: master_chef_can
   1: cracker_box

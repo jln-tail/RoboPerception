@@ -4,10 +4,13 @@ __pycache__/
 dist/
 build/
 .eggs/
+scratch_*.py
 
 # Data & Models (too large for git)
 data/ycb-video/
 data/calibration_images/
+external/sam2/
+models/
 models/yolo/weights/
 models/sam/weights/
 *.pt

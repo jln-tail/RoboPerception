@@ -1,0 +1,23 @@
+onnx:
+  input_path: runs/detect/ycbv_yolo11s_pbr/weights/best.pt
+  output_path: models/yolo/ycbv_yolo11s_pbr.onnx
+  imgsz: 640
+  dynamic: true
+  simplify: true
+  opset: 17
+  half: false
+  nms: false
+
+tensorrt:
+  onnx_path: models/yolo/ycbv_yolo11s_pbr.onnx
+  engine_path: models/yolo/ycbv_yolo11s_pbr.engine
+  trtexec: trtexec
+  precision: fp16
+  workspace_size_gb: 4
+  dynamic: true
+  input_name: images
+  channels: 3
+  imgsz: 640
+  min_batch: 1
+  opt_batch: 1
+  max_batch: 4
